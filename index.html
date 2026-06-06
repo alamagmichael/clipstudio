@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Clip Studio — YouTube Trimmer</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/dist/tabler-icons.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Syne:wght@500;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="app">
+    <div class="header">
+      <div class="logo"><i class="ti ti-brand-youtube" aria-hidden="true"></i></div>
+      <div class="header-text">
+        <h1>Clip Studio</h1>
+        <p>Trim any YouTube video to the exact moment you want</p>
+      </div>
+    </div>
+
+    <div class="url-row">
+      <input class="url-input" id="urlInput" type="text" placeholder="https://www.youtube.com/watch?v=..." />
+      <button class="load-btn" id="loadBtn" onclick="loadVideo()">Load</button>
+    </div>
+    <div class="err-msg" id="errMsg">Couldn't find a valid YouTube URL — please check the link.</div>
+
+    <div class="placeholder" id="placeholder">
+      <i class="ti ti-player-play" aria-hidden="true"></i>
+      <p>Paste a YouTube link above to get started</p>
+    </div>
+
+    <div class="player-wrapper" id="playerWrapper">
+      <div id="ytPlayer"></div>
+    </div>
+
+    <div class="controls-card" id="controlsCard">
+      <div class="section-label">Set clip range</div>
+
+      <div class="time-grid">
+        <div class="time-field">
+          <label>Start time</label>
+          <div class="time-row">
+            <input class="time-seg" id="sh" type="number" min="0" max="23" value="0" oninput="onTimeInput()">
+            <span class="time-sep">:</span>
+            <input class="time-seg" id="sm" type="number" min="0" max="59" value="0" oninput="onTimeInput()">
+            <span class="time-sep">:</span>
+            <input class="time-seg" id="ss" type="number" min="0" max="59" value="0" oninput="onTimeInput()">
+          </div>
+        </div>
+        <div class="time-field">
+          <label>End time</label>
+          <div class="time-row">
+            <input class="time-seg" id="eh" type="number" min="0" max="23" value="0" oninput="onTimeInput()">
+            <span class="time-sep">:</span>
+            <input class="time-seg" id="em" type="number" min="0" max="59" value="0" oninput="onTimeInput()">
+            <span class="time-sep">:</span>
+            <input class="time-seg" id="es" type="number" min="0" max="59" value="30" oninput="onTimeInput()">
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-wrap">
+        <div class="timeline" id="timeline" onmousedown="tlMouseDown(event)">
+          <div class="tl-track"></div>
+          <div class="tl-range" id="tlRange"></div>
+          <div class="tl-range-bar" id="tlRangeBar"></div>
+          <div class="tl-handle start-h" id="tlStart" onmousedown="handleDrag(event,'start')"></div>
+          <div class="tl-handle end-h" id="tlEnd" onmousedown="handleDrag(event,'end')"></div>
+        </div>
+        <div class="tl-labels"><span id="tlL">0:00</span><span id="tlR">0:00</span></div>
+      </div>
+
+      <div class="duration-pill" id="durationPill">
+        <i class="ti ti-scissors" aria-hidden="true"></i>
+        <span id="durationTxt">Clip: 0s</span>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn-action btn-preview" onclick="previewClip()">
+          <i class="ti ti-player-play" aria-hidden="true"></i> Preview clip
+        </button>
+        <button class="btn-action btn-secondary" onclick="showDownload()">
+          <i class="ti ti-download" aria-hidden="true"></i> Get download command
+        </button>
+      </div>
+
+      <div class="download-box" id="downloadBox">
+        <div class="dl-header">
+          <i class="ti ti-terminal-2" aria-hidden="true"></i> Download command (yt-dlp)
+        </div>
+        <pre class="dl-cmd" id="dlCmd"></pre>
+        <p class="dl-note">
+          Run this in your terminal. Requires <strong>yt-dlp</strong> — install with
+          <code>pip install yt-dlp</code> or <code>brew install yt-dlp</code>.
+          Also requires <strong>ffmpeg</strong> for trimming.
+        </p>
+        <button class="copy-btn" id="copyBtn" onclick="copyCmd()">
+          <i class="ti ti-copy" aria-hidden="true"></i> Copy command
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
